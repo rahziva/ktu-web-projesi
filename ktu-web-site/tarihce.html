@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarihçe &amp; Kurumsal | Karadeniz Teknik Üniversitesi</title>
+    <meta name="description" content="Karadeniz Teknik Üniversitesi'nin 1955'ten günümüze tarihçesi, kurumsal değerleri, amblem hikâyesi ve yerleşke yaşamı.">
+    <meta name="theme-color" content="#003B64">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Outfit, Inter (sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stiller: Tailwind (derlenmiş) + projeye özel CSS -->
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="history" class="antialiased selection:bg-ktu-navy selection:text-white">
+
+    <a href="#main" class="skip-link">İçeriğe geç</a>
+
+    <!-- KTÜ resmi amblemi (SVG sembol; sayfa boyunca <use> ile kullanılır) -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+            <!-- Dış çap 56a (r=28), iç çap 40a (r=20), alt açıklık 6a (x=25..31), 2 dikey kol 8a (17..25 ve 31..39) -->
+            <symbol id="ktu-emblem" viewBox="0 0 56 56">
+                <path fill="currentColor" d="M 25 55.84 L 25 28 L 17 28 L 17 44.70 A 20 20 0 1 1 39 44.70 L 39 28 L 31 28 L 31 55.84 A 28 28 0 1 0 25 55.84 Z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ==================== ORTAK HEADER ==================== -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 solid-mode">
+        <!-- Üst İnce Kurumsal Bilgi Şeridi (Kaydırınca Kapanır) -->
+        <div id="topInfoBar" class="flex items-center">
+            <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 flex items-center justify-between text-[11px] font-bold tracking-wider text-ktu-navy">
+                <div class="hidden sm:flex items-center gap-2.5 min-w-0 overflow-hidden whitespace-nowrap">
+                    <span>KARADENİZ TEKNİK ÜNİVERSİTESİ</span>
+                    <span class="text-ktu-gray">|</span>
+                    <span class="text-ktu-admin">KURULUŞ 1955</span>
+                    <span class="hidden md:inline text-ktu-gray">|</span>
+                    <span class="hidden md:inline text-slate-600">TRABZON • KANUNİ YERLEŞKESİ</span>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto shrink-0 gap-2 sm:gap-3 text-[10px] font-extrabold uppercase">
+                    <a href="https://bys.ktu.edu.tr" target="_blank" rel="noopener noreferrer" class="hover:text-ktu-admin transition-colors">BYS</a>
+                    <a href="https://www.ktu.edu.tr/library" target="_blank" rel="noopener noreferrer" class="hover:text-ktu-admin transition-colors">KÜTÜPHANE</a>
+                    <a href="https://webmail.ktu.edu.tr" target="_blank" rel="noopener noreferrer" class="hover:text-ktu-admin transition-colors">WEBMAİL</a>
+                    <button id="langBtn" type="button" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 hover:text-ktu-admin transition-colors cursor-pointer">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="2" d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+                        <span id="langBtnLabel">DİLLER</span>
+                        <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" stroke-linecap="square" d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana Navigasyon Barı (Masaüstünde Sol 86px Boşluk ile Yuvarlak Menüyle Çakışmaz) -->
+        <nav id="mainNavBar" aria-label="Ana Gezinme" class="h-16 flex items-center">
+            <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 lg:pl-[86px] flex items-center justify-between gap-4">
+                <!-- Sol: Gerçek KTÜ Amblemi + Logo Tipografisi -->
+                <a href="index.html" aria-label="KTÜ Ana Sayfa" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <svg class="w-10 h-10 text-white shrink-0" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+                    <div class="leading-none">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="font-display font-black text-xl tracking-tight text-white">KTÜ</span>
+                            <span class="text-[11px] font-bold text-ktu-gold">1955</span>
+                        </div>
+                        <span class="block text-[9px] font-bold tracking-[0.14em] uppercase text-slate-200 mt-0.5">KARADENİZ TEKNİK ÜNİVERSİTESİ</span>
+                    </div>
+                </a>
+
+                <!-- Orta: Semantik Sayfa Bağlantıları -->
+                <div class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="index.html" class="nav-link px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white border-transparent border-b-2 transition-colors">Ana Sayfa</a>
+                    <a href="tarihce.html" class="nav-link px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-white border-ktu-gold border-b-2 transition-colors" aria-current="page">Tarihçe &amp; Kurumsal</a>
+                    <a href="programlar.html" class="nav-link px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white border-transparent border-b-2 transition-colors">Programını Bul</a>
+                    <a href="iletisim.html" class="nav-link px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-200 hover:text-white border-transparent border-b-2 transition-colors">İletişim &amp; SSS</a>
+                </div>
+
+                <!-- Sağ: Hızlı Arama & Başvuru -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="toggleSearchModal(true)" class="h-8 w-8 sm:h-auto sm:w-auto px-0 sm:px-3 sm:py-2 justify-center bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-extrabold uppercase tracking-wider rounded-[2px] flex items-center gap-1.5 transition-colors cursor-pointer" aria-label="Site İçi Arama">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                        <span class="hidden sm:inline">Ara</span>
+                    </button>
+                    <button type="button" onclick="toggleApplyModal(true)" class="h-8 sm:h-auto px-2.5 sm:px-3.5 sm:py-2 inline-flex items-center bg-ktu-gold hover:bg-white text-ktu-night text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer">
+                        Aday Öğrenci
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== SOL ÜST HIZLI MENÜ ==================== -->
+    <aside id="orbitalMenuWrap" aria-label="Hızlı Gezinme Menüsü">
+        <!-- Merkez Yuvarlak Ana Düğme (54x54px) -->
+        <button id="orbitalHubBtn" type="button" onclick="toggleOrbitalMenu()" aria-expanded="false" aria-controls="orbitalItemsList" class="orbital-hub-btn" aria-label="Hızlı Menüyü Aç veya Kapat">
+            <svg class="hub-icon-grid" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="hub-icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.4" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <!-- Açıldığında Doğrudan Tüm Yazılarıyla Genişleyen 6 Kapsül Öğe -->
+        <div id="orbitalItemsList" class="orbital-items">
+            <!-- Üst 3: Mavi Frosted Glass -->
+            <button type="button" onclick="toggleFullMenuDrawer(true)" class="orbital-item orbital-item-navy">
+                <svg class="shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span class="orbital-label">MENÜ</span>
+            </button>
+            <button type="button" onclick="toggleSearchModal(true)" class="orbital-item orbital-item-navy">
+                <svg class="shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                <span class="orbital-label">ARAMA</span>
+            </button>
+            <a href="index.html#haberlerSection" class="orbital-item orbital-item-navy">
+                <svg class="shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.1" d="M8 7V3m8 4V3m-9 8h10M5 21h14V5H5v16z"/></svg>
+                <span class="orbital-label">HABERLER &amp; ETKİNLİKLER</span>
+            </a>
+
+            <!-- Alt 3: Beyaz Frosted Glass + #1B71AC Çerçeve -->
+            <button type="button" onclick="toggleApplyModal(true)" class="orbital-item orbital-item-white">
+                <svg class="shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="orbital-label">BAŞVURU</span>
+            </button>
+            <a href="index.html#kampus-galeri" class="orbital-item orbital-item-white">
+                <svg class="shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.1" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3" stroke-width="2.1"/></svg>
+                <span class="orbital-label">KAMPÜS ZİYARETİ</span>
+            </a>
+            <a href="programlar.html" class="orbital-item orbital-item-white">
+                <svg class="shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-width="2.1" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6"/></svg>
+                <span class="orbital-label">PROGRAMLARI GÖR</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ==================== ANA İÇERİK ==================== -->
+    <main id="main" class="pt-16 bg-white">
+
+            <section class="bg-ktu-navy text-white py-16 relative overflow-hidden">
+                <svg class="pointer-events-none select-none absolute -right-24 -top-16 w-[440px] h-[440px] text-white opacity-[0.05]" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-ktu-gold">KURUMSAL MİRAS • 1955</span>
+                    <h1 class="mt-2 font-display font-black text-4xl sm:text-5xl tracking-tight">Tarihçe &amp; Kurumsal</h1>
+                    <p class="mt-4 max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
+                        20 Mayıs 1955 tarihinde 6594 sayılı kanunla kurulan Karadeniz Teknik Üniversitesi, Türkiye’nin dördüncü, Ankara ve İstanbul dışında Anadolu’da kurulan ilk teknik üniversitesidir.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 1955'ten Günümüze Kronoloji -->
+            <section class="py-16 border-b border-slate-200 relative overflow-hidden">
+                <svg class="pointer-events-none select-none absolute -right-24 -top-16 w-[420px] h-[420px] text-ktu-navy opacity-[0.04]" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+                    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ktu-admin">KÖKLÜ GEÇMİŞ</span>
+                    <h2 class="mt-1.5 font-display font-black text-2xl sm:text-3xl text-ktu-navy mb-8">1955’ten Günümüze Kilometre Taşları</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-navy p-6 rounded-[2px]">
+                            <div class="font-display font-black text-2xl text-ktu-navy">1955</div>
+                            <h3 class="mt-2 font-extrabold text-sm text-ktu-navy">Kuruluş Kanunu</h3>
+                            <p class="mt-2 text-xs text-slate-600 leading-relaxed">20 Mayıs 1955’te 6594 sayılı kanunla Türkiye’nin dördüncü, Anadolu’nun ilk teknik üniversitesi olarak Trabzon’da kuruldu.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-admin p-6 rounded-[2px]">
+                            <div class="font-display font-black text-2xl text-ktu-admin">1963</div>
+                            <h3 class="mt-2 font-extrabold text-sm text-ktu-navy">İlk Açılış Töreni</h3>
+                            <p class="mt-2 text-xs text-slate-600 leading-relaxed">2 Aralık 1963 tarihinde ilk açılış töreni gerçekleştirilerek eğitim-öğretim faaliyetlerine fiilen başlandı.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-gold p-6 rounded-[2px]">
+                            <div class="font-display font-black text-2xl text-ktu-navy">1968</div>
+                            <h3 class="mt-2 font-extrabold text-sm text-ktu-navy">KTÜ Amblemi</h3>
+                            <p class="mt-2 text-xs text-slate-600 leading-relaxed">Evren, insan ve bilimi simgeleyen KTÜ ambleminin ilk örneği 1968 yılında ilk mezunlara rozet olarak takdim edildi.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-uygar p-6 rounded-[2px]">
+                            <div class="font-display font-black text-2xl text-ktu-uygar">2015 – Günümüz</div>
+                            <h3 class="mt-2 font-extrabold text-sm text-ktu-navy">Modern Araştırma Üniversitesi</h3>
+                            <p class="mt-2 text-xs text-slate-600 leading-relaxed">2015’te güncellenen amblemi, 12 fakültesi, 264 aktif programı ve 267 bini aşan mezunuyla uluslararası alanda büyümesini sürdürüyor.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kurumsal Mesaj, İlkeler & Amblem Hikâyesi -->
+            <section class="py-16 bg-slate-50 border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="rector-quote-box">
+                            <svg class="rector-quote-wm" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+                            <div class="relative z-10">
+                                <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-ktu-gold">KURUMSAL VİZYON &amp; DEĞERLER</span>
+                                <h2 class="mt-2 font-display font-black text-2xl sm:text-3xl leading-tight">Köklü Geçmişten Evrensel Bilime</h2>
+                                <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    “Türkiye’de kurulan dördüncü üniversite olarak köklü bir geçmişi ve bilgi birikimi ile evrensel değerlere sahip çıkan, insan haklarına saygı gösteren ve hukukun üstünlüğünü gözeten Üniversitemiz; eğitim, öğretim, araştırma-geliştirme ve toplumsal hizmet alanlarında etkin, verimli ve rekabetçi olmayı, süreç odaklı hizmet ve sürekli kalite iyileştirmeyi benimsemiştir.”
+                                </p>
+                                <div class="mt-4 pt-3 border-t border-white/15 text-[11px] font-bold text-ktu-gold">
+                                    Karadeniz Teknik Üniversitesi Kurumsal İlkeleri
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="valuesGrid" class="history-values-grid"></div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white border border-slate-200 p-7 rounded-[2px] space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-ktu-navy flex items-center justify-center shrink-0 rounded-[2px]">
+                                <svg class="w-10 h-10 text-white" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-ktu-admin">1968’DEN BUGÜNE</span>
+                                <h3 class="font-display font-black text-xl text-ktu-navy">Amblemimizin Anlamı</h3>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Prof. Dr. Halis Duman’ın 1975 yılında yayımlanan kitabında aktarıldığı üzere KTÜ ambleminin dışındaki yuvarlak çember <strong>evreni</strong>, alt kısımdan merkeze doğru yükselen iki dikey kolundan biri <strong>insanı</strong>, diğeri ise <strong>bilimi</strong> temsil eder.
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            1968 yılında ilk mezunlara rozet olarak verilmesiyle kullanılmaya başlanan amblem, 2015’te çağdaş geometrik oranlarına kavuşmuş; 14.05.2020 tarih ve 308 sayılı Senato kararıyla resmî kurumsal kimlik standardına bağlanmıştır.
+                        </p>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <span class="text-[11px] font-bold text-slate-500">Kurumsal Kimlik Rehberi</span>
+                            <a href="https://www.ktu.edu.tr/kik/kurumsalkimlikrehberi" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold link-ktu">ktu.edu.tr/kik/kurumsalkimlikrehberi ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rakamlarla Kurumsal Güç & Kanuni Yerleşkesinden Kareler -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ktu-myo">KANUNİ YERLEŞKESİ</span>
+                            <h2 class="mt-1.5 font-display font-black text-2xl sm:text-3xl text-ktu-navy">Rakamlarla KTÜ &amp; Kampüsümüz</h2>
+                        </div>
+                        <a href="programlar.html" class="text-xs font-extrabold uppercase tracking-wider link-ktu">Akademik Programları İncele →</a>
+                    </div>
+
+                    <div class="history-stats-grid">
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-navy p-5 text-center rounded-[2px]">
+                            <div class="font-display font-black text-3xl text-ktu-navy">1955</div>
+                            <div class="mt-1 text-xs font-bold text-slate-600">Kuruluş Yılı</div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-faculty p-5 text-center rounded-[2px]">
+                            <div class="font-display font-black text-3xl text-ktu-navy">12</div>
+                            <div class="mt-1 text-xs font-bold text-slate-600">Fakülte</div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-admin p-5 text-center rounded-[2px]">
+                            <div class="font-display font-black text-3xl text-ktu-navy">267.272</div>
+                            <div class="mt-1 text-xs font-bold text-slate-600">Mezun</div>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-ktu-uygar p-5 text-center rounded-[2px]">
+                            <div class="font-display font-black text-3xl text-ktu-navy">264</div>
+                            <div class="mt-1 text-xs font-bold text-slate-600">Aktif Program</div>
+                        </div>
+                    </div>
+
+                    <div id="campusHighlightsGrid" class="campus-cards-grid"></div>
+                </div>
+            </section>
+
+    </main>
+
+    <!-- ==================== ORTAK FOOTER ==================== -->
+    <footer class="bg-ktu-night text-white border-t-4 border-ktu-gold relative z-20 overflow-hidden">
+        <svg class="pointer-events-none select-none absolute -right-20 -bottom-24 w-[400px] h-[400px] text-white opacity-[0.04]" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid md:grid-cols-2 lg:grid-cols-12 gap-10 relative z-10">
+            <div class="lg:col-span-5">
+                <div class="flex items-center gap-3.5">
+                    <svg class="w-12 h-12 text-white shrink-0" aria-hidden="true"><use href="#ktu-emblem"/></svg>
+                    <div>
+                        <div class="font-display font-black text-xl tracking-tight">KARADENİZ TEKNİK ÜNİVERSİTESİ</div>
+                        <div class="text-[11px] font-bold tracking-[0.22em] text-ktu-gold uppercase mt-0.5">KURULUŞ 1955 • TRABZON</div>
+                    </div>
+                </div>
+                <p class="mt-4 text-xs text-slate-300 leading-relaxed max-w-md">
+                    Karadeniz Teknik Üniversitesi Kanuni Yerleşkesi, 61080 Ortahisar / Trabzon / TÜRKİYE.<br>
+                    Tel: <a href="tel:+904623773000" class="hover:text-white">+90 462 377 30 00</a> • E-posta: <a href="mailto:information@ktu.edu.tr" class="hover:text-white">information@ktu.edu.tr</a> • <a href="https://www.ktu.edu.tr" target="_blank" rel="noopener noreferrer" class="hover:text-white">www.ktu.edu.tr</a>
+                </p>
+                <!-- Resmi KTÜ Sosyal Medya Hesapları -->
+                <div class="social-links-row" aria-label="KTÜ Resmi Sosyal Medya Hesapları">
+                    <a href="https://www.instagram.com/tcktu1955/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="KTÜ Instagram">
+                        <svg fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="https://x.com/tcktu1955" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="KTÜ X (Twitter)">
+                        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@tcktu1955" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="KTÜ YouTube">
+                        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/school/ktu1955" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="KTÜ LinkedIn">
+                        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8.98h3.96V21H3V8.98zm7.02 0H13.8v1.64h.05c.53-1 1.82-2.06 3.74-2.06 4 0 4.74 2.63 4.74 6.05V21h-3.96v-5.67c0-1.35-.03-3.09-1.88-3.09-1.89 0-2.18 1.47-2.18 2.99V21h-3.96V8.98z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/tcktu1955/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="KTÜ Facebook">
+                        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.3-.04-1.3-.13-2.48-.13-2.46 0-4.14 1.5-4.14 4.25v2.35H7.4v3.2h2.77V21h3.33z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-3">
+                <h3 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold mb-4">Sayfalar</h3>
+                <ul class="space-y-2.5 text-xs font-semibold text-slate-300">
+                    <li><a href="index.html" class="hover:text-white">Ana Sayfa</a></li>
+                    <li><a href="tarihce.html" class="hover:text-white">Tarihçe &amp; Kurumsal</a></li>
+                    <li><a href="programlar.html" class="hover:text-white">Programını Bul</a></li>
+                    <li><a href="iletisim.html" class="hover:text-white">İletişim &amp; SSS</a></li>
+                </ul>
+            </div>
+            <div class="lg:col-span-4">
+                <h3 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold mb-4">Hızlı Bağlantılar</h3>
+                <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-slate-300">
+                    <a href="index.html#haberlerSection" class="text-left hover:text-white">Haberler</a>
+                    <a href="index.html#duyurularSection" class="text-left hover:text-white">Duyurular</a>
+                    <a href="index.html#etkinliklerSection" class="text-left hover:text-white">Etkinlikler</a>
+                    <a href="index.html#fakultelerSection" class="text-left hover:text-white">Fakülteler</a>
+                    <a href="index.html#sayilarla-ktu" class="text-left hover:text-white">Sayılarla KTÜ</a>
+                    <a href="index.html#kampus-galeri" class="text-left hover:text-white">Kampüs Galerisi</a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-4 text-center text-[11px] text-slate-400">
+            © 2026 Karadeniz Teknik Üniversitesi — Web Tasarımı Dersi Modern Prototipi
+        </div>
+    </footer>
+
+    <!-- ==================== SOLDAN AÇILAN TAM MENÜ & SAĞA AÇILAN KTÜ MEGA MENÜ ==================== -->
+    <div id="fullMenuBackdrop" onclick="toggleFullMenuDrawer(false)" class="hidden fixed inset-0 bg-ktu-night/55 backdrop-blur-sm z-[70]"></div>
+    <aside id="fullMenuDrawer" class="fixed top-0 left-0 bottom-0 w-full max-w-sm glass-drawer-left text-white z-[80] transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-white/15 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 text-white"><use href="#ktu-emblem"/></svg>
+                <span class="font-display font-black text-base tracking-wide">KTÜ MENÜ</span>
+            </div>
+            <button type="button" onclick="toggleFullMenuDrawer(false)" class="w-9 h-9 bg-white/10 hover:bg-white/20 text-white font-bold rounded-[2px] cursor-pointer">✕</button>
+        </div>
+        <div class="p-5 overflow-y-auto flex-1 space-y-6">
+            <button type="button" onclick="toggleFullMenuDrawer(false); toggleSearchModal(true)" class="w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/15 rounded-[2px] text-left transition-colors cursor-pointer">
+                <span class="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-wider text-white">
+                    <svg class="w-5 h-5 text-ktu-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                    <span>Site İçi Arama</span>
+                </span>
+                <span class="text-xs font-extrabold text-ktu-gold" aria-hidden="true">→</span>
+            </button>
+            <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold mb-2.5">Üniversite Menüsü</div>
+                <div id="drawerMegaCats" class="space-y-1.5"></div>
+            </div>
+            <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold mb-2.5">Ana Sayfalar</div>
+                <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                    <a href="index.html" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Ana Sayfa</a>
+                    <a href="tarihce.html" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Tarihçe &amp; Kurumsal</a>
+                    <a href="programlar.html" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Programını Bul</a>
+                    <a href="iletisim.html" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">İletişim &amp; SSS</a>
+                </div>
+            </div>
+            <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold mb-2.5">Ana Sayfa Bölümleri</div>
+                <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                    <a href="index.html#haberlerSection" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Haberler</a>
+                    <a href="index.html#duyurularSection" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Duyurular</a>
+                    <a href="index.html#etkinliklerSection" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Etkinlikler</a>
+                    <a href="index.html#fakultelerSection" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Fakülteler</a>
+                    <a href="index.html#sayilarla-ktu" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Sayılarla KTÜ</a>
+                    <a href="index.html#kampus-galeri" onclick="toggleFullMenuDrawer(false)" class="block p-2.5 bg-white/8 hover:bg-white/15 text-left rounded-[2px] cursor-pointer">Kampüs Galerisi</a>
+                </div>
+            </div>
+            <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold mb-2.5">KTÜ Dijital Servisler</div>
+                <div id="drawerQuickLinks" class="grid grid-cols-2 gap-2"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sağa Açılan KTÜ Mega Menü Paneli -->
+    <aside id="megaMenuFlyout" aria-hidden="true" aria-label="Alt Menü">
+        <div class="mega-flyout-head">
+            <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ktu-gold">KTÜ MENÜ</div>
+                <div id="megaFlyoutTitle" class="font-display font-black text-lg tracking-wide">KURUMSAL</div>
+            </div>
+            <button type="button" onclick="closeMegaFlyout()" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold rounded-[2px] cursor-pointer" aria-label="Alt menüyü kapat">← Geri</button>
+        </div>
+        <div class="mega-flyout-body">
+            <div id="megaFlyoutSubs" class="mega-sub-col"></div>
+            <div class="mega-links-col">
+                <div id="megaFlyoutLinks" class="mega-links-grid"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== 7. FROSTED GLASS MODALLAR ==================== -->
+    <!-- A. Canlı Site İçi Arama Modalı -->
+    <div id="searchModal" onclick="if(event.target===this) toggleSearchModal(false)" class="hidden fixed inset-0 z-[90] flex items-start justify-center pt-20 px-4 bg-ktu-night/60 backdrop-blur-sm">
+        <div class="glass-modal w-full max-w-2xl rounded-[2px] shadow-2xl overflow-hidden">
+            <div class="p-4 bg-ktu-navy text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-display font-black text-sm uppercase tracking-wider">KTÜ Akıllı Site İçi Arama</span>
+                    <span class="inline-block px-2 py-0.5 bg-white/10 text-ktu-gold text-[10px] font-extrabold uppercase tracking-wider rounded-[2px]">Tüm Menü &amp; Birimler</span>
+                </div>
+                <button type="button" onclick="toggleSearchModal(false)" class="w-8 h-8 bg-white/10 hover:bg-white/20 font-bold rounded-[2px] cursor-pointer" aria-label="Aramayı kapat">✕</button>
+            </div>
+            <div class="p-5">
+                <div class="search-input-wrap">
+                    <svg class="search-input-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                    <input id="globalSearchInput" type="text" autocomplete="off" oninput="runGlobalSearch()" onkeydown="handleSearchKeydown(event)" placeholder="Bölüm, fakülte, BYS, YBS, UYGAR, hastane, kütüphane, menü ara..." class="search-input-field">
+                    <button id="globalSearchClear" type="button" onclick="clearGlobalSearch()" class="hidden search-clear-btn" aria-label="Aramayı temizle">✕</button>
+                </div>
+                <div id="globalSearchTabs" class="search-tabs-bar"></div>
+                <div id="globalSearchMeta" class="hidden search-meta-bar"></div>
+                <div id="globalSearchResults" class="search-results-scroll"></div>
+            </div>
+            <div class="search-footer-bar">
+                <div class="flex items-center gap-2">
+                    <span><kbd class="search-kbd">↑</kbd> <kbd class="search-kbd">↓</kbd> Gezin</span>
+                    <span><kbd class="search-kbd">Enter</kbd> Aç</span>
+                    <span><kbd class="search-kbd">Esc</kbd> Kapat</span>
+                </div>
+                <span>Kısayol: <kbd class="search-kbd">Ctrl</kbd>+<kbd class="search-kbd">K</kbd></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- B. Başvuru Bilgi Modalı -->
+    <div id="applyModal" onclick="if(event.target===this) toggleApplyModal(false)" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-4 bg-ktu-night/60 backdrop-blur-sm">
+        <div class="glass-modal w-full max-w-lg rounded-[2px] shadow-2xl overflow-hidden">
+            <div class="p-4 bg-ktu-navy text-white flex items-center justify-between">
+                <span class="font-display font-black text-sm uppercase tracking-wider">KTÜ Başvuru Kanalları</span>
+                <button type="button" onclick="toggleApplyModal(false)" class="w-8 h-8 bg-white/10 hover:bg-white/20 font-bold rounded-[2px] cursor-pointer">✕</button>
+            </div>
+            <div class="p-6 space-y-3 text-xs">
+                <div class="p-4 bg-white border-l-4 border-ktu-faculty rounded-[2px]">
+                    <div class="font-extrabold text-ktu-navy">Önlisans &amp; Lisans (YKS)</div>
+                    <p class="mt-1 text-slate-600">ÖSYM yerleştirme sonuçlarının ardından e-Devlet üzerinden çevrimiçi kayıt.</p>
+                </div>
+                <div class="p-4 bg-white border-l-4 border-ktu-inst rounded-[2px]">
+                    <div class="font-extrabold text-ktu-navy">Lisansüstü (Yüksek Lisans / Doktora)</div>
+                    <p class="mt-1 text-slate-600">Fen, Sosyal, Sağlık ve Deniz Bilimleri Enstitüleri çevrimiçi başvuru portalı.</p>
+                </div>
+                <div class="p-4 bg-white border-l-4 border-ktu-admin rounded-[2px]">
+                    <div class="font-extrabold text-ktu-navy">Uluslararası Öğrenci (KTÜ-YÖS)</div>
+                    <p class="mt-1 text-slate-600">Dış İlişkiler Koordinatörlüğü üzerinden TR-YÖS ve uluslararası diploma başvuruları.</p>
+                </div>
+                <button type="button" onclick="toggleApplyModal(false); navigateTo('programs');" class="w-full py-3 bg-ktu-navy hover:bg-ktu-admin text-white font-extrabold uppercase tracking-wider rounded-[2px] cursor-pointer">
+                    Tüm Programları İncele →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- C. Genel Detay Modalı (Haber / Duyuru / Etkinlik / Program) -->
+    <div id="detailModal" onclick="if(event.target===this) toggleDetailModal(false)" class="hidden fixed inset-0 z-[90] flex items-center justify-center p-4 bg-ktu-night/60 backdrop-blur-sm">
+        <div class="glass-modal detail-modal-dialog rounded-[2px] shadow-2xl overflow-hidden">
+            <div id="detailModalHeader" class="p-4 bg-ktu-navy text-white flex items-center justify-between">
+                <span id="detailModalBadge" class="text-[11px] font-extrabold uppercase tracking-widest">DETAY</span>
+                <button type="button" onclick="toggleDetailModal(false)" class="w-8 h-8 bg-white/10 hover:bg-white/20 font-bold rounded-[2px] cursor-pointer">✕</button>
+            </div>
+            <div id="detailModalBody" class="detail-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Dil seçim menüsü (üst bardaki DİLLER düğmesinin altında açılır) -->
+    <div id="langMenu" role="menu" class="hidden fixed z-[95] min-w-[160px] glass-modal rounded-[2px] shadow-2xl overflow-hidden">
+        <button type="button" role="menuitemradio" aria-checked="true" data-lang-opt="tr" onclick="setLanguage('tr')" class="lang-opt-btn is-active">
+            <span>Türkçe</span>
+            <span class="lang-opt-code">TR</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang-opt="en" onclick="setLanguage('en')" class="lang-opt-btn">
+            <span>English</span>
+            <span class="lang-opt-code">EN</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang-opt="ar" onclick="setLanguage('ar')" class="lang-opt-btn">
+            <span>العربية</span>
+            <span class="lang-opt-code">AR</span>
+        </button>
+    </div>
+
+    <!-- Bildirim (Toast) Mesaj Kutusu (alert() yerine) -->
+    <div id="toastBox" class="fixed bottom-5 left-5 z-[100] hidden px-4 py-3 bg-ktu-night text-white border-l-4 border-ktu-gold shadow-2xl text-xs font-bold rounded-[2px]"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="js/data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>
